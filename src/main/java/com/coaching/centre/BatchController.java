@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.service.annotation.PutExchange;
+
 
 import jakarta.validation.Valid;
 
@@ -50,7 +50,6 @@ public class BatchController {
                     batch.setSubject(updatedbBatch.getSubject());
                     batch.setGrade(updatedbBatch.getGrade());
                     batch.setSchedule(updatedbBatch.getSchedule());
-                    batch.setMonthlyFee(updatedbBatch.getMonthlyFee());
                     Batch saved = repository.save(batch);
                     return ResponseEntity.ok(saved);
                 }
