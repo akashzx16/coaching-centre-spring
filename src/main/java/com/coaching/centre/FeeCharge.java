@@ -6,6 +6,8 @@ import java.time.LocalDate;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
@@ -14,8 +16,8 @@ import jakarta.validation.constraints.Positive;
 @Entity 
 public class FeeCharge {
     @Id
-    @Positive (message = "Id must be positive")
-    private int id;
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
+    private Integer id;
     @Positive (message = "Enrolment must be positive")
     private  int enrolmentId;
     @NotNull (message = "Cyclestart is required")
@@ -29,14 +31,13 @@ public class FeeCharge {
     public FeeCharge(){
 
     }
-    public FeeCharge(int id,int enrolmentId,LocalDate cycleStart, LocalDate cycleEnd,BigDecimal amount){
-        this.id=id;
+    public FeeCharge(int enrolmentId,LocalDate cycleStart, LocalDate cycleEnd,BigDecimal amount){
         this.enrolmentId=enrolmentId;
         this.cycleStart=cycleStart;
         this.cycleEnd=cycleEnd;
         this.amount=amount;
     }
-    public int getId(){
+    public Integer getId(){
         return id;
     }
     public int getEnrolmentId(){
@@ -50,9 +51,6 @@ public class FeeCharge {
     }
     public BigDecimal getAmount(){
         return amount;
-    }
-    public void setId(int id){
-        this.id=id;
     }
     public void setEnrolmentId(int enrolmentId){
         this.enrolmentId=enrolmentId;
