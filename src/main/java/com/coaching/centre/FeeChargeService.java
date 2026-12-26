@@ -60,5 +60,18 @@ public class FeeChargeService {
         
              return generatedCharges;
     }
+    public List<FeeCharge> getAllFeeCharges(){
+        return feeChargeRepository.findAll();
+    }
+    public FeeCharge getFeeChargeById(int id){
+        return feeChargeRepository.findById(id).orElseThrow(() -> new FeeChargeNotFoundException("Fee Charge Not Found"));
+    }
+
+    public List<FeeCharge> getChargesByEnrolmentId(int enrolmentId){
+        if(!enrolmentRepository.existsById(enrolmentId)){
+            throw new EnrolmentNotFoundException("Enrolment not found");
+        }
+        return feeChargeRepository.findByEnrolmentIdOrderByCycleStartAsc(enrolmentId);
+    }
 
 }
