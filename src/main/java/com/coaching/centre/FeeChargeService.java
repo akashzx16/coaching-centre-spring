@@ -26,20 +26,20 @@ public class FeeChargeService {
         LocalDate leavingDate = enrolment.getLeavingDate();
         int batchId = enrolment.getBatchId();
         LocalDate today = LocalDate.now();
-        LocalDate cuttoffDate;
+        LocalDate cutoffDate;
         List <FeeCharge> generatedCharges = new ArrayList<>();
         int monthIndex =0;
         
         if (leavingDate == null){
-            cuttoffDate=today;
+            cutoffDate=today;
         }
         else {
-            cuttoffDate= leavingDate;
+            cutoffDate= leavingDate;
         }
         while(true){
             LocalDate cycleStart = joiningDate.plusMonths(monthIndex);
             LocalDate cycleEnd = joiningDate.plusMonths(monthIndex+1);
-            if(cycleEnd.isAfter(cuttoffDate)){
+            if(cycleEnd.isAfter(cutoffDate)){
                 break;
             }
             if(feeChargeRepository.existsByEnrolmentIdAndCycleStart(enrolmentId, cycleStart)){

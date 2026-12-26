@@ -13,7 +13,19 @@ import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+
 @Entity 
+@Table(
+    name = "fee_charge",
+    uniqueConstraints = {
+        @UniqueConstraint(
+            name = "uk_fee_charge_enrolment_cycle",
+            columnNames = {"enrolment_id", "cycle_start"}
+        )
+    }
+)
 public class FeeCharge {
     @Id
     @GeneratedValue (strategy = GenerationType.IDENTITY)
