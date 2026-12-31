@@ -9,5 +9,6 @@ public interface FeeChargeRepository extends JpaRepository<FeeCharge,Integer> {
     boolean existsByEnrolmentIdAndCycleStart(int enrolmentId, LocalDate cycleStart);
 
     List<FeeCharge> findByEnrolmentIdOrderByCycleStartAsc(int enrolmentId);
+    List<FeeCharge> findByEnrolmentIdIn(List<Integer> enrolmentIds);
     
 }

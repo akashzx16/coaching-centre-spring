@@ -1,0 +1,9 @@
+package com.coaching.centre;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface PaymentRepository extends JpaRepository<Payment,Integer> {
+    List<Payment> findByStudentId(Integer studentId);
+}
